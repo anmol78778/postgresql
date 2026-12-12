@@ -5,5 +5,5 @@ const productRouter=express.Router();
 
 productRouter.post("/create",createProduct);
 productRouter.get("/all",getProducts);
-// productRouter.get("/get/:id",getProductById);
+productRouter.get("/get/:id",getProductById);
 export default productRouter;
