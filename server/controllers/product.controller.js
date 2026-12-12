@@ -99,12 +99,14 @@ export const deleteProduct = async (req, res) => {
 export const filterproduct = async (req, res) => {
     try {
         const minPrice = Number(req.query.price) || 0
-
         const products = await prisma.product.findMany({
             where: {
                 price: {
-                    lt: minPrice
+                    gt: minPrice
                 }
+            },
+            orderBy:{
+                price:"desc"
             }
         })
 
