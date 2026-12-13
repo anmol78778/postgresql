@@ -6,7 +6,7 @@ export const createUser = async (req,res) =>{
         if(!name || !email){
             return res.status(400).json({message:"Name and email required"})
         }
-        const user = await prisma.user({
+        const user = await prisma.user.create({
             data:{
                 name,email,age
             }
