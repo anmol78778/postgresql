@@ -199,3 +199,23 @@ export const getProdStats = async (req,res) => {
         return res.status(500).json({message:"failed to fetch stats"})
     }
 }
+
+export const groupbyPrice = async (req,res) =>{
+    try {
+        const resu = await prisma.product.groupBy({
+            by:["price"],
+                _count:{
+                    id:true
+                },
+                orderBy:{
+                    price:"asc"
+                }
+            
+        })
+
+        return res.status(200).json(resu)
+    } catch (error) {
+         console.log(error)
+        return res.status(500).json({message:"failed to fetch result"})
+    }
+}
