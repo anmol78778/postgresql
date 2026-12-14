@@ -108,11 +108,11 @@ export const filterproduct = async (req, res) => {
                     gt: minPrice
                 }
             },
-            orderBy:{
-                price:"desc"
+            orderBy: {
+                price: "desc"
             },
-            skip:(page-1)*limit,
-            take:limit
+            skip: (page - 1) * limit,
+            take: limit
         })
 
         return res.status(200).json(products)
@@ -121,5 +121,54 @@ export const filterproduct = async (req, res) => {
         console.log(error)
         return res.status(500).json({ message: "failed to filterr product" });
 
+    }
+}
+
+export const createCategory = async (req, res) => {
+    try {
+        const { name } = req.body
+        if (!name) {
+            return res.status(400).json({ message: "Category name is required" })
+        }
+        const category = await prisma.category.create({
+            data: { name }
+        })
+        return res.status(201).json({ message: "Category added", category })
+
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ message: "Failed to add category" })
+
+    }
+}
+
+export const updateProductCategories = async (req, res) => {
+    try {
+        const { productId, categoryId } = req.body
+        if (!productId || !categoryId) {
+            return res.status(400).json({ message: "CategoryIds and prodId are required" })
+        }
+
+        const product = await prisma.product.update({
+            where: {
+                id: Number(productId)
+            },
+            data: {
+                categories: {
+                    connect: categoryId.map((id) => ({
+                        id: Number(id)
+                    }))
+                }
+            },
+
+            include: {
+                categories: true
+            }
+        })
+        return res.status(200).json(product)
+
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ message: "Failed to update prod category" })
     }
 }
