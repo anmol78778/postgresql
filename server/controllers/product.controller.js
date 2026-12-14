@@ -173,49 +173,72 @@ export const updateProductCategories = async (req, res) => {
     }
 }
 
-export const getProdStats = async (req,res) => {
+export const getProdStats = async (req, res) => {
     try {
-         const stats=await prisma.product.aggregate({
-            _count:{
-                id:true
+        const stats = await prisma.product.aggregate({
+            _count: {
+                id: true
             },
-            _avg:{
-                price:true
+            _avg: {
+                price: true
             },
-            _max:{
-                price:true
+            _max: {
+                price: true
             },
-            _min:{
-                price:true
+            _min: {
+                price: true
             },
-            _sum:{
-                price:true
+            _sum: {
+                price: true
             }
-         })
+        })
 
-         return res.status(200).json(stats)
+        return res.status(200).json(stats)
     } catch (error) {
         console.log(error)
-        return res.status(500).json({message:"failed to fetch stats"})
+        return res.status(500).json({ message: "failed to fetch stats" })
     }
 }
 
-export const groupbyPrice = async (req,res) =>{
+export const groupbyPrice = async (req, res) => {
     try {
         const resu = await prisma.product.groupBy({
-            by:["price"],
-                _count:{
-                    id:true
-                },
-                orderBy:{
-                    price:"asc"
-                }
-            
+            by: ["price"],
+            _count: {
+                id: true
+            },
+            orderBy: {
+                price: "asc"
+            }
+
         })
 
         return res.status(200).json(resu)
     } catch (error) {
-         console.log(error)
-        return res.status(500).json({message:"failed to fetch result"})
+        console.log(error)
+        return res.status(500).json({ message: "failed to fetch result" })
+    }
+}
+
+export const searchProd = async (req, res) => {
+    try {
+        const {name} = req.query
+        if (!name || !name.trim()) {
+            return res.status(400).json({ message: "Prod name is reequired" })
+
+        }
+        const product = await prisma.product.findMany({
+            where: {
+                name: {
+                    contains: name.trim(),
+                    mode: "insensitive"
+                }
+            }
+        })
+        return res.status(200).json(product)
+
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ message: "failed to search prod" })
     }
 }
