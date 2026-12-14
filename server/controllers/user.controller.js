@@ -21,8 +21,15 @@ export const createUser = async (req, res) => {
 export const getUserWithOrders = async (req, res) => {
     try {
         const user = await prisma.user.findMany({
-            include: {
-                order: true
+            select:{
+                name:true,
+                email:true,
+                order:{
+                    select:{
+                        id:true,
+                        total:true
+                    }
+                }
             }
         })
         return res.status(200).json(user)
