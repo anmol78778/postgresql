@@ -1,5 +1,5 @@
 import express from "express";
-import { createCategory, createProduct, deleteProduct, filterproduct, getProductById, getProducts, updateProduct, updateProductCategories } from "../controllers/product.controller.js";
+import { createCategory, createProduct, deleteProduct, filterproduct, getProdStats, getProductById, getProducts, updateProduct, updateProductCategories } from "../controllers/product.controller.js";
 
 const productRouter=express.Router();
 
@@ -11,5 +11,6 @@ productRouter.delete("/delete/:id",deleteProduct);
 productRouter.get("/filter",filterproduct);
 productRouter.post("/create-category",createCategory);
 productRouter.put("/update-category",updateProductCategories);
+productRouter.get("/get-stats",getProdStats);
 
 export default productRouter;
