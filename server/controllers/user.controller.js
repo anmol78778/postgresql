@@ -57,3 +57,17 @@ export const createProfile = async (req, res) => {
         return res.status(500).json({ message: "Failed to create profile" })
     }
 }
+
+export const getUserWithProfile = async (req, res) => {
+    try {
+        const user = await prisma.user.findMany({
+            include: {
+                profile: true
+            }
+        })
+        return res.status(200).json(user)
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ message: "Failed to fetch User" })
+    }
+}
